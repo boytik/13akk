@@ -42,8 +42,6 @@ final class SoundService {
             : UserDefaults.standard.bool(forKey: "soundEnabled")
     }
 
-    // MARK: - Tone generation
-
     private func buffer(frequency: Float, duration: Double,
                         volume: Float, decay: Float = 4.0) -> AVAudioPCMBuffer? {
         let frames = AVAudioFrameCount(sampleRate * duration)
@@ -82,26 +80,20 @@ final class SoundService {
         }
     }
 
-    // MARK: - Game sound events
-
-    /// Short whoosh when card flies out
     func playSwipe() {
         tone(800, 0.07, vol: 0.12, decay: 12)
     }
 
-    /// Ascending ding for net-positive card outcome
     func playPositive() {
         tone(523, 0.18, vol: 0.22, decay: 6)
         tone(659, 0.20, vol: 0.22, decay: 5, after: 0.11)
     }
 
-    /// Descending tone for net-negative card outcome
     func playNegative() {
         tone(349, 0.18, vol: 0.18, decay: 6)
         tone(262, 0.22, vol: 0.18, decay: 4, after: 0.11)
     }
 
-    /// 4-note ascending fanfare when career stage unlocks
     func playStageUp() {
         let seq: [(Float, Double, Double)] = [
             (523, 0.18, 0.00),
@@ -112,7 +104,6 @@ final class SoundService {
         seq.forEach { tone($0, $1, vol: 0.26, decay: 4, after: $2) }
     }
 
-    /// Sad descending phrase on game over
     func playGameOver() {
         let seq: [(Float, Double, Double)] = [
             (392, 0.22, 0.00),
@@ -123,7 +114,6 @@ final class SoundService {
         seq.forEach { tone($0, $1, vol: 0.20, decay: 3, after: $2) }
     }
 
-    /// Victory fanfare on win
     func playWin() {
         let seq: [(Float, Double, Double)] = [
             (523,  0.16, 0.00),
@@ -135,7 +125,6 @@ final class SoundService {
         seq.forEach { tone($0, $1, vol: 0.26, decay: 3.5, after: $2) }
     }
 
-    /// Three ascending sparkle tones for golden card
     func playGoldenCard() {
         let seq: [(Float, Double, Double)] = [
             (1047, 0.09, 0.00),

@@ -61,7 +61,6 @@ final class PersistenceService: ObservableObject {
               careerPoints >= perk.cost else { return }
         unlockedPerkIds.insert(id)
         careerPoints -= perk.cost
-        // Recompute careerPoints — offset from total
         let earned = runHistory.map(\.finalScore).reduce(0, +) / 10
         let spent = Perk.all.filter { unlockedPerkIds.contains($0.id) }.map(\.cost).reduce(0, +)
         careerPoints = max(0, earned - spent)
@@ -96,7 +95,6 @@ final class PersistenceService: ObservableObject {
         let isWin      = record.endReason.contains("Stardom")
         let isDepleted = record.endReason.contains("dropped")
 
-        // Run milestones
         if totalRuns >= 1   { unlockAchievement(id: "first_run") }
         if totalRuns >= 5   { unlockAchievement(id: "5_runs") }
         if totalRuns >= 10  { unlockAchievement(id: "runs_10") }
@@ -104,7 +102,6 @@ final class PersistenceService: ObservableObject {
         if totalRuns >= 50  { unlockAchievement(id: "runs_50") }
         if totalRuns >= 100 { unlockAchievement(id: "runs_100") }
 
-        // Career stages
         if record.finalStage >= .localClub           { unlockAchievement(id: "reach_local") }
         if record.finalStage >= .academy             { unlockAchievement(id: "reach_academy") }
         if record.finalStage >= .proClub             { unlockAchievement(id: "reach_pro") }
@@ -113,7 +110,6 @@ final class PersistenceService: ObservableObject {
         let winsCount = runHistory.filter { $0.endReason.contains("Stardom") }.count
         if winsCount >= 2 { unlockAchievement(id: "reach_stardom_twice") }
 
-        // Score milestones
         if record.finalScore >= 50   { unlockAchievement(id: "score_50") }
         if record.finalScore >= 100  { unlockAchievement(id: "score_100") }
         if record.finalScore >= 250  { unlockAchievement(id: "score_250") }
@@ -123,14 +119,12 @@ final class PersistenceService: ObservableObject {
         if record.finalScore >= 1500 { unlockAchievement(id: "score_1500") }
         if record.finalScore >= 2000 { unlockAchievement(id: "score_2000") }
 
-        // Cards played
         if record.cardsPlayed >= 10  { unlockAchievement(id: "cards_10") }
         if record.cardsPlayed >= 25  { unlockAchievement(id: "cards_25") }
         if record.cardsPlayed >= 50  { unlockAchievement(id: "50_cards") }
         if record.cardsPlayed >= 75  { unlockAchievement(id: "cards_75") }
         if record.cardsPlayed >= 100 { unlockAchievement(id: "cards_100") }
 
-        // Resource peaks at end of run
         if r.skill  >= 80  { unlockAchievement(id: "end_skill_80") }
         if r.fame   >= 80  { unlockAchievement(id: "end_fame_80") }
         if r.money  >= 80  { unlockAchievement(id: "end_money_80") }
@@ -140,13 +134,11 @@ final class PersistenceService: ObservableObject {
         if r.money  == 100 { unlockAchievement(id: "end_money_100") }
         if r.morale == 100 { unlockAchievement(id: "end_morale_100") }
 
-        // Balance
         let allAbove50 = r.skill > 50 && r.fame > 50 && r.money > 50 && r.morale > 50
         let allAbove60 = r.skill > 60 && r.fame > 60 && r.money > 60 && r.morale > 60
         if allAbove50 { unlockAchievement(id: "end_all_50") }
         if allAbove60 { unlockAchievement(id: "end_all_60") }
 
-        // Win conditions
         if isWin {
             unlockAchievement(id: "win_any")
             if allAbove50                    { unlockAchievement(id: "win_all_50") }
@@ -156,7 +148,6 @@ final class PersistenceService: ObservableObject {
             if anyBelow20                    { unlockAchievement(id: "win_low_resource") }
         }
 
-        // Loss types — only triggered when a resource depleted to zero
         if isDepleted {
             if record.endReason.contains("Skill")  { unlockAchievement(id: "lost_skill") }
             if record.endReason.contains("Fame")   { unlockAchievement(id: "lost_fame") }
@@ -170,14 +161,12 @@ final class PersistenceService: ObservableObject {
             if seenSkill && seenFame && seenMoney && seenMorale { unlockAchievement(id: "all_losses") }
         }
 
-        // Special
         let anyAbove90 = r.skill >= 90 || r.fame >= 90 || r.money >= 90 || r.morale >= 90
         if anyAbove90                                        { unlockAchievement(id: "resource_90") }
         if record.finalScore >= 700 && !isWin               { unlockAchievement(id: "high_score_lost") }
         if record.cardsPlayed <= 5 && !isWin                { unlockAchievement(id: "early_loss") }
         if record.cardsPlayed >= 40 && record.finalScore >= 400 { unlockAchievement(id: "long_game") }
 
-        // Meta — check last so other unlocks from this run count
         let unlockedCount = achievements.filter { $0.isUnlocked }.count
         if unlockedCount >= 5 { unlockAchievement(id: "collector_5") }
     }

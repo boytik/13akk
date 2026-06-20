@@ -1,28 +1,23 @@
 import SwiftUI
 
 enum AppColors {
-    // Backgrounds
     static let background    = Color(hex: "#F8FAFC")
     static let surface       = Color(hex: "#FFFFFF")
     static let surfaceRaised = Color(hex: "#F1F5F9")
     static let surfaceSunken = Color(hex: "#E2E8F0")
 
-    // Brand
     static let primary       = Color(hex: "#16A34A")
     static let primaryDim    = Color(hex: "#15803D")
     static let accent        = Color(hex: "#B45309")
     static let danger        = Color(hex: "#DC2626")
 
-    // Text
     static let textPrimary   = Color(hex: "#0F172A")
     static let textSecondary = Color(hex: "#475569")
     static let textMuted     = Color(hex: "#94A3B8")
 
-    // UI
     static let cardBorder    = Color(hex: "#E2E8F0")
     static let divider       = Color(hex: "#F1F5F9")
 
-    // Resources
     static let skillColor  = Color(hex: "#1D4ED8")
     static let fameColor   = Color(hex: "#6D28D9")
     static let moneyColor  = Color(hex: "#059669")

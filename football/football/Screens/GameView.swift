@@ -19,7 +19,6 @@ struct GameView: View {
         ZStack {
             AppColors.background.ignoresSafeArea()
 
-            // Background reacts subtly to swipe direction
             dragTintLayer.ignoresSafeArea()
 
             VStack(spacing: 0) {
@@ -75,8 +74,6 @@ struct GameView: View {
         }
     }
 
-    // MARK: - Background tint
-
     @ViewBuilder
     private var dragTintLayer: some View {
         let dx = dragOffset.width
@@ -88,8 +85,6 @@ struct GameView: View {
             Color.clear
         }
     }
-
-    // MARK: - Header
 
     private var stageHeader: some View {
         HStack {
@@ -132,8 +127,6 @@ struct GameView: View {
             }
         }
     }
-
-    // MARK: - Resource bars
 
     private var resourceBars: some View {
         let r = engine.state.resources
@@ -182,15 +175,12 @@ struct GameView: View {
         .frame(maxWidth: .infinity)
     }
 
-    // MARK: - Card stack
-
     private func cardStack(card: Card) -> some View {
         VStack(spacing: 0) {
             characterChip(card.character)
                 .padding(.bottom, AppSpacing.sm)
 
             cardBody(card: card)
-                // Z tilt + Y perspective — feels like lifting a real card
                 .rotationEffect(.degrees(Double(dragOffset.width) / 22))
                 .rotation3DEffect(.degrees(Double(dragOffset.width) / 14), axis: (x: 0, y: 1, z: 0))
                 .offset(x: dragOffset.width, y: dragOffset.height / 5)
@@ -242,7 +232,6 @@ struct GameView: View {
     private func cardBody(card: Card) -> some View {
         let isGolden = card.rarity == .golden
         return ZStack {
-            // Golden background shimmer
             if isGolden {
                 RoundedRectangle(cornerRadius: 24)
                     .fill(
@@ -253,12 +242,10 @@ struct GameView: View {
                         )
                     )
             } else {
-                // Card surface
                 RoundedRectangle(cornerRadius: 24)
                     .fill(AppColors.surface)
             }
 
-            // Border
             RoundedRectangle(cornerRadius: 24)
                 .stroke(
                     isGolden
@@ -267,12 +254,10 @@ struct GameView: View {
                     lineWidth: isGolden ? 2 : (dragProgress > 0.08 ? 1.5 : 1)
                 )
 
-            // Direction color wash
             RoundedRectangle(cornerRadius: 24)
                 .fill(dragColorOverlay)
                 .opacity(dragProgress * 0.10)
 
-            // Golden badge
             if isGolden && dragOffset.width == .zero {
                 VStack {
                     HStack {
@@ -295,7 +280,6 @@ struct GameView: View {
                 }
             }
 
-            // Card text
             Text(card.text)
                 .font(AppFonts.body(18))
                 .foregroundColor(AppColors.textPrimary)
@@ -303,14 +287,11 @@ struct GameView: View {
                 .lineSpacing(5)
                 .padding(AppSpacing.xl)
 
-            // Choice stamp — appears on card face as you drag
             stampOverlay(card: card)
         }
         .frame(maxWidth: .infinity)
         .aspectRatio(0.72, contentMode: .fit)
     }
-
-    // MARK: - Stamp overlay (choice label appears on card during drag)
 
     private func stampOverlay(card: Card) -> some View {
         ZStack {
@@ -352,8 +333,6 @@ struct GameView: View {
             .padding(28)
     }
 
-    // MARK: - Dynamic colors
-
     private var cardBorderColor: Color {
         let dx = dragOffset.width
         if dx > 16 { return AppColors.primary.opacity(0.3 + dragProgress * 0.55) }
@@ -375,8 +354,6 @@ struct GameView: View {
     private var dragColorOverlay: Color {
         dragOffset.width >= 0 ? AppColors.primary : AppColors.danger
     }
-
-    // MARK: - Choice labels
 
     private func choiceLabels(card: Card) -> some View {
         HStack {
@@ -422,8 +399,6 @@ struct GameView: View {
         }
     }
 
-    // MARK: - Gesture + physics
-
     private func swipeGesture(card: Card) -> some Gesture {
         DragGesture()
             .onChanged { value in
@@ -440,7 +415,6 @@ struct GameView: View {
                     let positive = netDelta(card.right.effects) >= 0
                     flyOut(direction: 1, positiveOutcome: positive) { engine.applyChoice(card.right) }
                 } else {
-                    // Spring snap back
                     withAnimation(.spring(response: 0.38, dampingFraction: 0.62)) {
                         dragOffset = .zero
                     }
@@ -452,7 +426,6 @@ struct GameView: View {
         (e.skill ?? 0) + (e.fame ?? 0) + (e.money ?? 0) + (e.morale ?? 0)
     }
 
-    // Card flies in an arc, new card springs in from below
     private func flyOut(direction: CGFloat, positiveOutcome: Bool = true,
                         completion: @escaping () -> Void) {
         isSwiping = true
@@ -494,8 +467,6 @@ struct GameView: View {
             cardEntryY = 0
         }
     }
-
-    // MARK: - Toast
 
     private func stageToastView(text: String) -> some View {
         VStack {

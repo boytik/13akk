@@ -78,7 +78,7 @@ final class GameEngine: ObservableObject {
         state.updateStage()
         if state.currentStage > previousStage {
             justUnlockedStage = state.currentStage
-            remoteQueue = []          // flush stale stage cards on promotion
+            remoteQueue = []
         }
 
         if let reason = gameOverReason() {
@@ -100,7 +100,6 @@ final class GameEngine: ObservableObject {
     func drawNextCard() {
         guard !state.isGameOver else { return }
 
-        // Golden card every ~8 normal cards
         if cardsSinceGolden >= 8 {
             let goldenCards = deck.availableCards(for: state).filter { $0.rarity == .golden }
             if let golden = goldenCards.randomElement() {
@@ -110,7 +109,6 @@ final class GameEngine: ObservableObject {
             }
         }
 
-        // Use remote card from queue first, fall back to local deck
         if let remote = remoteQueue.first {
             remoteQueue.removeFirst()
             currentCard = remote
@@ -135,7 +133,6 @@ final class GameEngine: ObservableObject {
         currentCard = available.randomElement()
     }
 
-    // Pre-fetch 3 remote cards in the background when queue has fewer than 2
     private func prefetchIfNeeded() {
         guard !isFetching, remoteQueue.count < 2 else { return }
         isFetching = true
@@ -146,7 +143,6 @@ final class GameEngine: ObservableObject {
             guard let self else { return }
             let cards = await deck.fetchRemoteCards(stage: stage, flags: flags, count: 3)
             await MainActor.run {
-                // Only add if still on the same stage
                 if self.state.currentStage == stage {
                     self.remoteQueue.append(contentsOf: cards)
                 }

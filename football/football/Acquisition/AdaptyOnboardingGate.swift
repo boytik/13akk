@@ -36,7 +36,6 @@ struct AdaptyOnboardingGate: View {
                 WebPlayerView(
                     initialURL: session.url,
                     onPageLoaded: session.isOffer ? { landed in
-                        print("[Acquisition] Page landed: \(landed.absoluteString)")
                         WebCache.shared.save(landed)
                     } : nil,
                     onUnreachable: session.isOffer ? {
@@ -126,7 +125,6 @@ struct AdaptyOnboardingGate: View {
         guard !isBusy, activeBrowser == nil else { return }
 
         if let saved = WebCache.shared.savedURL {
-            print("[Acquisition] Website pressed — using saved URL: \(saved.absoluteString)")
             isBusy = true
             Task { @MainActor in
                 let reachable = await checkReachability(saved)
@@ -147,11 +145,9 @@ struct AdaptyOnboardingGate: View {
             return
         }
 
-        print("[Acquisition] Website pressed — building URL from template: \(template.absoluteString)")
         isBusy = true
         Task { @MainActor in
             let url = await TrackingURLBuilder.build(from: template)
-            print("[Acquisition] Assembled URL: \(url.absoluteString)")
             let reachable = await checkReachability(url)
             isBusy = false
             if reachable {

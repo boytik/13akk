@@ -40,8 +40,6 @@ final class CardDeckService {
         availableCards(for: state).randomElement()
     }
 
-    // Fetches `count` fresh cards from the Cloudflare Worker.
-    // Returns empty array on any network/parse error — caller falls back to local deck.
     func fetchRemoteCards(stage: CareerStage, flags: [String], count: Int = 3) async -> [Card] {
         var request = URLRequest(url: workerURL)
         request.httpMethod = "POST"

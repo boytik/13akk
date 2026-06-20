@@ -1,7 +1,5 @@
 import SwiftUI
 
-// MARK: - RewardsView (Medals + Perks combined)
-
 struct RewardsView: View {
     @ObservedObject private var persistence = PersistenceService.shared
     @State private var selectedTab = 0
@@ -37,8 +35,6 @@ struct RewardsView: View {
             .toolbarBackground(AppColors.background, for: .navigationBar)
         }
     }
-
-    // MARK: - Stats bar
 
     private var statsBar: some View {
         let unlocked = persistence.achievements.filter(\.isUnlocked).count
@@ -80,8 +76,6 @@ struct RewardsView: View {
         Rectangle().fill(AppColors.cardBorder).frame(width: 1, height: 30)
     }
 
-    // MARK: - Picker
-
     private var tabPicker: some View {
         HStack(spacing: 0) {
             pickerTab(label: "Medals", icon: "medal.fill", index: 0, color: Color(hex: "#F59E0B"))
@@ -120,8 +114,6 @@ struct RewardsView: View {
         }
         .buttonStyle(.plain)
     }
-
-    // MARK: - Medals scroll
 
     private struct AchievementCategory {
         let title: String
@@ -256,8 +248,6 @@ struct RewardsView: View {
         .shadow(color: Color(hex: "#F59E0B").opacity(0.06), radius: 12, y: 3)
     }
 
-    // MARK: - Perks scroll
-
     private var perksScroll: some View {
         ScrollView(showsIndicators: false) {
             VStack(spacing: AppSpacing.sm) {
@@ -328,8 +318,6 @@ struct RewardsView: View {
             .padding(.top, AppSpacing.xs)
     }
 }
-
-// MARK: - Achievement Row
 
 struct AchievementRow: View {
     let achievement: Achievement
@@ -418,8 +406,6 @@ struct AchievementRow: View {
         return "Unlocked \(f.string(from: date))"
     }
 }
-
-// MARK: - Perk Row
 
 struct PerkRow: View {
     let perk: Perk

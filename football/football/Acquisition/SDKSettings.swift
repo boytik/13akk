@@ -13,7 +13,7 @@ struct SDKSettings {
     private init() {
         appsFlyerDevKey  = Self.value("APPSFLYER_DEV_KEY",      fallback: "YgFzfcdAJcavXYmABVDnDb")
         appsFlyerAppID   = Self.value("APPSFLYER_APPLE_APP_ID", fallback: "6782353227")
-        oneSignalAppID   = Self.value("ONESIGNAL_APP_ID",       fallback: "bf8e55f4-46c1-49ae-8c74-6ade7255a252")
+        oneSignalAppID   = Self.value("ONESIGNAL_APP_ID",       fallback: "5e734648-caf4-4a1a-8744-80638c792d8c")
         adaptyPublicKey  = Self.value("ADAPTY_PUBLIC_KEY",      fallback: "public_live_Uxo7Qr0v.HqIsOS2171SdfgC24GGu")
         adaptyPlacement  = Self.value("ADAPTY_PLACEMENT",       fallback: "swipe")
     }

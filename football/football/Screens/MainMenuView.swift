@@ -52,8 +52,6 @@ struct MainMenuView: View {
         }
     }
 
-    // MARK: - Home tab
-
     private var homeTab: some View {
         ZStack {
             AppColors.background.ignoresSafeArea()
@@ -71,8 +69,6 @@ struct MainMenuView: View {
             }
         }
     }
-
-    // MARK: - Background
 
     private var backgroundDecor: some View {
         Color.clear
@@ -96,8 +92,6 @@ struct MainMenuView: View {
             .clipped()
     }
 
-    // MARK: - Hero
-
     private var hero: some View {
         VStack(spacing: AppSpacing.md) {
             Image("ball_hero")
@@ -120,8 +114,6 @@ struct MainMenuView: View {
             }
         }
     }
-
-    // MARK: - Stats row
 
     private var statsRow: some View {
         HStack(spacing: 0) {
@@ -165,8 +157,6 @@ struct MainMenuView: View {
         }
         .frame(maxWidth: .infinity)
     }
-
-    // MARK: - Buttons
 
     private var menuButtons: some View {
         VStack(spacing: AppSpacing.sm) {

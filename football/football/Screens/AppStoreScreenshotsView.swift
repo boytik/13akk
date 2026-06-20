@@ -1,7 +1,5 @@
 import SwiftUI
 
-/// Hidden dev screen for generating App Store screenshots.
-/// Navigate here from Settings by tapping the version label 5 times.
 struct AppStoreScreenshotsView: View {
     @State private var current: Int
     let total = 6
@@ -56,8 +54,6 @@ struct AppStoreScreenshotsView: View {
         ]
     }
 }
-
-// MARK: - Shared helpers
 
 private struct ScreenBase<Content: View>: View {
     let gradient: [Color]
@@ -120,8 +116,6 @@ private struct MockResourceBar: View {
     }
 }
 
-// MARK: - Screenshot 1: Hero / Home
-
 private struct Screenshot1: View {
     var body: some View {
         ScreenBase(gradient: [Color(hex: "#0A1628"), Color(hex: "#0D2A1A"), Color(hex: "#132B0E")]) {
@@ -180,8 +174,6 @@ private struct Screenshot1: View {
     }
 }
 
-// MARK: - Screenshot 2: Card swipe
-
 private struct Screenshot2: View {
     var body: some View {
         ScreenBase(gradient: [Color(hex: "#F8FAFC"), Color(hex: "#EFF6FF")]) {
@@ -194,7 +186,6 @@ private struct Screenshot2: View {
                 Spacer().frame(height: 32)
 
                 ZStack {
-                    // Back card
                     RoundedRectangle(cornerRadius: 24)
                         .fill(Color.white)
                         .frame(width: 300, height: 380)
@@ -202,7 +193,6 @@ private struct Screenshot2: View {
                         .offset(x: 12, y: 12)
                         .rotationEffect(.degrees(4))
 
-                    // Main card
                     VStack(alignment: .leading, spacing: 16) {
                         HStack(spacing: 8) {
                             Circle().fill(Color(hex: "#16A34A").opacity(0.15))
@@ -275,8 +265,6 @@ private struct Screenshot2: View {
     }
 }
 
-// MARK: - Screenshot 3: Resources / Stats
-
 private struct Screenshot3: View {
     var body: some View {
         ScreenBase(gradient: [Color(hex: "#F8FAFC"), Color(hex: "#F0FDF4")]) {
@@ -340,8 +328,6 @@ private struct Screenshot3: View {
     }
 }
 
-// MARK: - Screenshot 4: Career stages
-
 private struct Screenshot4: View {
     private let stages: [(String, String, String, Color)] = [
         ("🏃", "The Street",   "Where legends begin",   Color(hex: "#64748B")),
@@ -388,8 +374,6 @@ private struct Screenshot4: View {
         }
     }
 }
-
-// MARK: - Screenshot 5: Daily Challenge
 
 private struct Screenshot5: View {
     var body: some View {
@@ -451,8 +435,6 @@ private struct Screenshot5: View {
         .overlay(RoundedRectangle(cornerRadius: 14).stroke(color.opacity(0.2), lineWidth: 1))
     }
 }
-
-// MARK: - Screenshot 6: Rewards / Achievements
 
 private struct Screenshot6: View {
     private let medals: [(String, String, Bool)] = [

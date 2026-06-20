@@ -13,7 +13,6 @@ struct DailyChallenge {
         fmt.dateFormat = "yyyy-MM-dd"
         let dateStr = fmt.string(from: date)
 
-        // Deterministic seed from date integer
         let components = Calendar.current.dateComponents([.year, .month, .day], from: date)
         let seed = ((components.year ?? 2026) * 10000) + ((components.month ?? 1) * 100) + (components.day ?? 1)
         var rng = SeededRandom(seed: seed)
@@ -65,7 +64,6 @@ struct DailyChallengeRecord: Codable {
     let won: Bool
 }
 
-// Simple seeded PRNG (xorshift32)
 private struct SeededRandom {
     private var state: UInt32
 
