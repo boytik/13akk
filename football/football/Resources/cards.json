@@ -1,0 +1,751 @@
+[
+  {
+    "id": "street_01", "stage": "street", "rarity": "normal", "character": "Friend",
+    "text": "Your mate dares you to juggle the ball 20 times. The whole yard is watching.",
+    "left": { "label": "Take the dare", "effects": { "skill": 5, "fame": 3, "morale": -2 }, "flag": null, "next_card_id": null },
+    "right": { "label": "Nah, not today", "effects": { "skill": -2, "morale": 5 }, "flag": null, "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "street_02", "stage": "street", "rarity": "normal", "character": "Scout Tom",
+    "text": "A scout watched you nutmeg three guys in a row. \"Come train with us — it's across town. Can you make it?\"",
+    "left": { "label": "I'll be there", "effects": { "skill": 8, "money": -5, "morale": 5 }, "flag": "knows_scout", "next_card_id": null },
+    "right": { "label": "Too far, pass", "effects": { "fame": -3, "morale": 3 }, "flag": null, "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "street_03", "stage": "street", "rarity": "normal", "character": "Mom",
+    "text": "Your mom says practice is great, but homework comes first. She hides your ball until you finish.",
+    "left": { "label": "Do the homework", "effects": { "morale": 5, "skill": -3 }, "flag": null, "next_card_id": null },
+    "right": { "label": "Sneak out anyway", "effects": { "skill": 5, "morale": -8, "money": -2 }, "flag": null, "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "street_04", "stage": "street", "rarity": "normal", "character": "Rival Diaz",
+    "text": "Your rival just signed with a local academy. He walks past you juggling alone and laughs.",
+    "left": { "label": "Ignore him, train harder", "effects": { "skill": 6, "morale": -3 }, "flag": null, "next_card_id": null },
+    "right": { "label": "Challenge him 1v1", "effects": { "fame": 8, "morale": 4, "skill": -2 }, "flag": "rival_noticed", "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "street_05", "stage": "street", "rarity": "normal", "character": "Coach",
+    "text": "A local Sunday league coach offers you a spot. It's unpaid but you get proper coaching.",
+    "left": { "label": "Join the team", "effects": { "skill": 10, "morale": 5, "money": -3 }, "flag": "joined_sunday", "next_card_id": null },
+    "right": { "label": "Keep playing free", "effects": { "morale": 3, "fame": -2 }, "flag": null, "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "street_06", "stage": "street", "rarity": "normal", "character": "Fan",
+    "text": "Someone filmed your freestyle skills and it's going viral. Your phone won't stop buzzing.",
+    "left": { "label": "Embrace it", "effects": { "fame": 15, "morale": 5, "skill": -3 }, "flag": "went_viral", "next_card_id": null },
+    "right": { "label": "Stay focused", "effects": { "skill": 5, "fame": -2 }, "flag": null, "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "street_07", "stage": "street", "rarity": "normal", "character": "Miguel",
+    "text": "Your best friend Miguel breaks his leg in a match. He asks you to sit with him instead of training.",
+    "left": { "label": "Be there for him", "effects": { "morale": 10, "skill": -5 }, "flag": "loyal_friend", "next_card_id": null },
+    "right": { "label": "Train, see him later", "effects": { "skill": 7, "morale": -8 }, "flag": null, "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "street_08", "stage": "street", "rarity": "normal", "character": "Stranger",
+    "text": "A stranger offers to sell you professional boots for cheap. They might be stolen.",
+    "left": { "label": "Buy them", "effects": { "skill": 5, "money": -10, "morale": -5 }, "flag": null, "next_card_id": null },
+    "right": { "label": "Pass", "effects": { "morale": 5 }, "flag": null, "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "street_09", "stage": "street", "rarity": "normal", "character": "Dad",
+    "text": "Your dad used to play. He wants to train you every morning at 6 AM. It's brutal.",
+    "left": { "label": "Accept the grind", "effects": { "skill": 12, "morale": -8, "money": 3 }, "flag": "dad_trained", "next_card_id": null },
+    "right": { "label": "Sleep is sacred", "effects": { "morale": 8, "skill": -3 }, "flag": null, "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "street_10", "stage": "street", "rarity": "normal", "character": "Jordan",
+    "text": "A local journalist wants to write about \"street ballers going pro.\" She wants to follow you.",
+    "left": { "label": "Let her follow", "effects": { "fame": 12, "morale": -3 }, "flag": "media_attention", "next_card_id": null },
+    "right": { "label": "Keep a low profile", "effects": { "skill": 5, "fame": -5 }, "flag": null, "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "street_11", "stage": "street", "rarity": "normal", "character": "Miguel",
+    "text": "Miguel found a neighbourhood tournament with a cash prize. \"Enter with me. We smash everyone and split the winnings.\"",
+    "left": { "label": "Enter the tournament", "effects": { "skill": 5, "fame": 4, "morale": 3, "money": -3 }, "flag": null, "next_card_id": null },
+    "right": { "label": "Solo grind is better", "effects": { "skill": 6, "morale": -2 }, "flag": null, "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "street_12", "stage": "street", "rarity": "normal", "character": "Rival Diaz",
+    "text": "Diaz shows up on a new bike flashing expensive boots. \"My uncle has connections. You got nothing but a ball and a dream.\"",
+    "left": { "label": "Show him on the pitch", "effects": { "skill": 4, "fame": 3, "morale": -4 }, "flag": "rival_noticed", "next_card_id": null },
+    "right": { "label": "Walk away, stay humble", "effects": { "morale": 6, "skill": 2, "fame": -3 }, "flag": null, "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "street_13", "stage": "street", "rarity": "normal", "character": "Scout Tom",
+    "text": "Scout Tom pulls you aside after the session. \"You showed up. That matters. I have one more slot — advanced drills. You'll be out of your depth.\"",
+    "left": { "label": "I'm in", "effects": { "skill": 10, "money": -4, "morale": 3 }, "flag": null, "next_card_id": null },
+    "right": { "label": "Not ready yet", "effects": { "morale": 5, "skill": -2 }, "flag": null, "next_card_id": null },
+    "conditions": { "min_stage": null, "required_flag": "knows_scout", "forbidden_flag": null }
+  },
+  {
+    "id": "street_14", "stage": "street", "rarity": "normal", "character": "Mom",
+    "text": "Your mom checks the fridge and sighs. The money for new boots was rent money. She doesn't say it, but you see it.",
+    "left": { "label": "Get a part-time job", "effects": { "money": 10, "skill": -7, "morale": 2 }, "flag": null, "next_card_id": null },
+    "right": { "label": "Hustle on pitch, earn later", "effects": { "skill": 5, "morale": -6, "money": -5 }, "flag": null, "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "street_15", "stage": "street", "rarity": "normal", "character": "Stranger",
+    "text": "A retired semi-pro player you meet at the park offers to mentor you. One hour a week, his rules, his drills.",
+    "left": { "label": "Accept the mentorship", "effects": { "skill": 8, "morale": 5, "money": -2 }, "flag": null, "next_card_id": null },
+    "right": { "label": "Go it alone", "effects": { "skill": 3, "morale": 3 }, "flag": null, "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "street_16", "stage": "street", "rarity": "normal", "character": "Rival Diaz",
+    "text": "Diaz announces his academy scholarship on social media. Miguel texts you: \"Bro. Did you see this?\" You found out from a notification.",
+    "left": { "label": "Let it fuel you", "effects": { "skill": 7, "morale": -5, "fame": 2 }, "flag": "rival_signed", "next_card_id": null },
+    "right": { "label": "Genuinely happy for him", "effects": { "morale": 7, "skill": 3, "fame": -2 }, "flag": "rival_signed", "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "street_17", "stage": "street", "rarity": "normal", "character": "Miguel",
+    "text": "There's an outdoor tournament this weekend. Small entry fee, big exposure. But you're still nursing a bruised ankle.",
+    "left": { "label": "Play anyway", "effects": { "fame": 8, "skill": 3, "morale": -7 }, "flag": null, "next_card_id": null },
+    "right": { "label": "Rest it properly", "effects": { "morale": 8, "skill": 2, "fame": -5 }, "flag": null, "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "street_18", "stage": "street", "rarity": "normal", "character": "Rival Diaz",
+    "text": "Diaz heard you've been talking about beating him. He challenges you to a public 1v1 on Saturday in front of the whole block.",
+    "left": { "label": "Accept and dominate", "effects": { "fame": 10, "skill": 3, "morale": 5 }, "flag": null, "next_card_id": null },
+    "right": { "label": "Back down publicly", "effects": { "morale": -10, "skill": 4, "fame": -8 }, "flag": null, "next_card_id": null },
+    "conditions": { "min_stage": null, "required_flag": "rival_noticed", "forbidden_flag": null }
+  },
+  {
+    "id": "street_19", "stage": "street", "rarity": "normal", "character": "Friend",
+    "text": "Your buddy wants to sneak onto the floodlit pitch after dark to train. Trespassing, but the surface is perfect.",
+    "left": { "label": "Sneak in and train", "effects": { "skill": 9, "morale": 3, "money": -2, "fame": -5 }, "flag": null, "next_card_id": null },
+    "right": { "label": "Train at the park instead", "effects": { "skill": 4, "morale": 4 }, "flag": null, "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "street_20", "stage": "street", "rarity": "normal", "character": "Dad",
+    "text": "Your dad says the only real path forward is moving to the city. It means leaving everything behind. He worked hard to give you the choice.",
+    "left": { "label": "Consider the move", "effects": { "skill": 5, "morale": -8, "fame": 3, "money": -5 }, "flag": null, "next_card_id": null },
+    "right": { "label": "Stay rooted for now", "effects": { "morale": 10, "skill": 3, "fame": -3 }, "flag": null, "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "street_21", "stage": "street", "rarity": "normal", "character": "Stranger",
+    "text": "A small club two towns over spotted your freestyle clips online and sent a direct message. It's not huge, but it's legitimate.",
+    "left": { "label": "Arrange a trial", "effects": { "skill": 5, "fame": 6, "money": -3, "morale": 3 }, "flag": null, "next_card_id": null },
+    "right": { "label": "Wait for something bigger", "effects": { "morale": 4, "fame": -2 }, "flag": null, "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "street_22", "stage": "street", "rarity": "normal", "character": "Mom",
+    "text": "Your mom turns up at training with a packed lunch and embarrasses you in front of everyone. The food is incredible though.",
+    "left": { "label": "Embrace the moment", "effects": { "morale": 8, "fame": -4 }, "flag": null, "next_card_id": null },
+    "right": { "label": "Politely ask her not to", "effects": { "morale": 2, "skill": 4 }, "flag": null, "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "street_g01", "stage": "street", "rarity": "golden", "character": "Miguel",
+    "text": "A regional football festival invites you to do a freestyle showcase in front of 2,000 people and a row of scouts. Miguel grabs your arm. \"This is it, bro. Don't freeze.\"",
+    "left": { "label": "Give everything you have", "effects": { "skill": 5, "fame": 18, "morale": 12, "money": 5 }, "flag": "festival_standout", "next_card_id": null },
+    "right": { "label": "Play it safe on stage", "effects": { "skill": 3, "fame": 5, "morale": -5 }, "flag": null, "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "street_g02", "stage": "street", "rarity": "golden", "character": "Scout Tom",
+    "text": "An official envelope arrives. National Under-17 trial. Eight players will earn call-ups. You have one week to prepare.",
+    "left": { "label": "Go all in", "effects": { "skill": 15, "morale": -12, "fame": 14 }, "flag": "youth_trialled", "next_card_id": null },
+    "right": { "label": "Too much pressure now", "effects": { "morale": 10, "skill": 4, "fame": -12 }, "flag": null, "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "street_g03", "stage": "street", "rarity": "golden", "character": "Fan",
+    "text": "A famous football creator shared your highlights. Two million views overnight. Your phone is melting. Five club DMs in your inbox.",
+    "left": { "label": "Ride the wave", "effects": { "fame": 20, "morale": 10, "skill": -8, "money": 5 }, "flag": "viral_star", "next_card_id": null },
+    "right": { "label": "Ignore it, keep training", "effects": { "skill": 12, "morale": 5, "fame": -5 }, "flag": null, "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "local_01", "stage": "local_club", "rarity": "normal", "character": "Coach",
+    "text": "Coach wants you to play defensive mid. You hate defending. \"Trust the process,\" he says.",
+    "left": { "label": "Play where he says", "effects": { "skill": 8, "morale": -5, "money": 5 }, "flag": null, "next_card_id": null },
+    "right": { "label": "Demand your position", "effects": { "fame": 3, "morale": 5, "skill": -5 }, "flag": "rebel_rep", "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "local_02", "stage": "local_club", "rarity": "normal", "character": "Agent",
+    "text": "A shady agent approaches you after a match. 20% cut, promises the world.",
+    "left": { "label": "Sign with him", "effects": { "fame": 10, "money": -15, "morale": -5 }, "flag": "shady_agent", "next_card_id": null },
+    "right": { "label": "Keep searching", "effects": { "fame": -2, "morale": 5 }, "flag": null, "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "local_03", "stage": "local_club", "rarity": "normal", "character": "Teammate",
+    "text": "Your teammate invites you to a party the night before the biggest match of the season.",
+    "left": { "label": "Party hard", "effects": { "fame": 5, "morale": 8, "skill": -10 }, "flag": null, "next_card_id": null },
+    "right": { "label": "Rest and focus", "effects": { "skill": 10, "morale": -3 }, "flag": "focused_pro", "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "local_04", "stage": "local_club", "rarity": "normal", "character": "Sponsor",
+    "text": "A local brand wants to sponsor you — logo on your kit, small monthly fee.",
+    "left": { "label": "Take the deal", "effects": { "money": 15, "fame": 5, "morale": -2 }, "flag": "sponsored", "next_card_id": null },
+    "right": { "label": "Stay independent", "effects": { "morale": 5, "money": -3 }, "flag": null, "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "local_05", "stage": "local_club", "rarity": "normal", "character": "Dr. Kim",
+    "text": "Your knee has been hurting. Dr. Kim says rest 3 weeks. Play through it or recover?",
+    "left": { "label": "Play through it", "effects": { "skill": -5, "morale": -10, "fame": 5 }, "flag": "injury_risk", "next_card_id": null },
+    "right": { "label": "Proper rest", "effects": { "morale": 12, "skill": 5, "fame": -8 }, "flag": null, "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "local_06", "stage": "local_club", "rarity": "normal", "character": "Fan",
+    "text": "Local fans started a fan page for you. They're printing shirts with your number.",
+    "left": { "label": "Engage with fans", "effects": { "fame": 15, "morale": 5, "skill": -5 }, "flag": null, "next_card_id": null },
+    "right": { "label": "Focus on football", "effects": { "skill": 8, "fame": -3 }, "flag": null, "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "local_07", "stage": "local_club", "rarity": "normal", "character": "Club Chairman",
+    "text": "The chairman offers a 2-year contract. It's stable money but locks you in.",
+    "left": { "label": "Sign it", "effects": { "money": 20, "morale": 5, "fame": -5 }, "flag": "under_contract", "next_card_id": null },
+    "right": { "label": "Stay flexible", "effects": { "money": -5, "fame": 8 }, "flag": null, "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "local_club_08", "stage": "local_club", "rarity": "normal", "character": "Coach Marcus",
+    "text": "Coach Marcus doesn't play favourites. After your first training session he pulls you aside. \"Raw pace. But your left foot is embarrassing. Fix it.\"",
+    "left": { "label": "Train your weak foot", "effects": { "skill": 10, "morale": -5 }, "flag": null, "next_card_id": null },
+    "right": { "label": "Own your strengths", "effects": { "skill": 4, "fame": 3, "morale": 5 }, "flag": null, "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "local_club_09", "stage": "local_club", "rarity": "normal", "character": "Rival Diaz",
+    "text": "Diaz has joined the same local club. Same tryout, same team. Coach Marcus says there's only room for one of you long term.",
+    "left": { "label": "Outperform him daily", "effects": { "skill": 8, "morale": -6, "fame": 4 }, "flag": null, "next_card_id": null },
+    "right": { "label": "Become teammates", "effects": { "morale": 10, "skill": 3, "fame": -2 }, "flag": null, "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "local_club_10", "stage": "local_club", "rarity": "normal", "character": "Club Chairman",
+    "text": "Your first wages envelope. £120. You've never earned money from football. Your mom cries when you show her.",
+    "left": { "label": "Save every penny", "effects": { "money": 15, "morale": 5, "skill": -2 }, "flag": null, "next_card_id": null },
+    "right": { "label": "Treat the family", "effects": { "morale": 15, "money": -8 }, "flag": null, "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "local_club_11", "stage": "local_club", "rarity": "normal", "character": "Coach Marcus",
+    "text": "Marcus offers extra one-on-one sessions every Thursday at 7 AM. It means waking at 5:30 and no social life whatsoever.",
+    "left": { "label": "Sign up for every one", "effects": { "skill": 12, "morale": -8, "money": 3 }, "flag": "marcus_bond", "next_card_id": null },
+    "right": { "label": "Keep a balance", "effects": { "skill": 4, "morale": 6 }, "flag": null, "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "local_club_12", "stage": "local_club", "rarity": "normal", "character": "Scout Tom",
+    "text": "Scout Tom is at your local match. He finds you after. \"You've signed somewhere — good. But are you pushing yourself enough?\"",
+    "left": { "label": "Tell him about your progress", "effects": { "skill": 5, "fame": 6, "morale": 3 }, "flag": null, "next_card_id": null },
+    "right": { "label": "Ask for his honest feedback", "effects": { "skill": 8, "morale": 2, "fame": 3 }, "flag": null, "next_card_id": null },
+    "conditions": { "min_stage": null, "required_flag": "knows_scout", "forbidden_flag": null }
+  },
+  {
+    "id": "local_club_13", "stage": "local_club", "rarity": "normal", "character": "Dr. Kim",
+    "text": "You pull something in your hamstring during warm-up. Dr. Kim says it's minor but warns one more knock means four weeks out.",
+    "left": { "label": "Push through the match", "effects": { "skill": -5, "morale": -8, "fame": 5 }, "flag": "injury_risk", "next_card_id": null },
+    "right": { "label": "Sit this one out", "effects": { "morale": 8, "skill": 5, "fame": -6 }, "flag": null, "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "local_club_14", "stage": "local_club", "rarity": "normal", "character": "Jordan",
+    "text": "Jordan, a rising sports journalist, wants to feature you in a local piece about young players to watch. He wants 30 minutes.",
+    "left": { "label": "Give the interview", "effects": { "fame": 12, "morale": 3, "skill": -3 }, "flag": "media_attention", "next_card_id": null },
+    "right": { "label": "Decline for now", "effects": { "skill": 5, "fame": -4 }, "flag": null, "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "local_club_15", "stage": "local_club", "rarity": "normal", "character": "Miguel",
+    "text": "Miguel asks if you can recommend him for a trial at your club. You're honestly not sure he's good enough.",
+    "left": { "label": "Recommend him", "effects": { "morale": 10, "fame": -3, "skill": -2 }, "flag": null, "next_card_id": null },
+    "right": { "label": "Be honest with him", "effects": { "morale": 3, "skill": 4, "fame": 2 }, "flag": null, "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "local_club_16", "stage": "local_club", "rarity": "normal", "character": "Coach Marcus",
+    "text": "It's the youth cup final. Marcus wants you up front as second striker. You've played midfield all season and the switch feels risky.",
+    "left": { "label": "Trust the plan", "effects": { "skill": 6, "fame": 8, "morale": 5 }, "flag": null, "next_card_id": null },
+    "right": { "label": "Ask to play midfield", "effects": { "skill": 8, "morale": -3, "fame": 3 }, "flag": null, "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "local_club_17", "stage": "local_club", "rarity": "normal", "character": "Club Chairman",
+    "text": "The chairman offers a renewal with a loyalty clause — no transfer for 18 months. The pay increase is real.",
+    "left": { "label": "Accept the clause", "effects": { "money": 18, "morale": -5, "fame": -4 }, "flag": "contract_tied", "next_card_id": null },
+    "right": { "label": "Negotiate the clause out", "effects": { "money": 8, "fame": 5, "skill": 3 }, "flag": null, "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "local_club_18", "stage": "local_club", "rarity": "normal", "character": "Dr. Kim",
+    "text": "Dr. Kim catches you icing your leg in secret again. \"This isn't minor anymore. You need a scan today.\"",
+    "left": { "label": "Get the scan immediately", "effects": { "morale": 5, "skill": -3, "money": -5 }, "flag": "has_injury", "next_card_id": null },
+    "right": { "label": "Power through one more week", "effects": { "skill": 3, "morale": -12, "fame": -5 }, "flag": null, "next_card_id": null },
+    "conditions": { "min_stage": null, "required_flag": "injury_risk", "forbidden_flag": null }
+  },
+  {
+    "id": "local_club_19", "stage": "local_club", "rarity": "normal", "character": "Dr. Kim",
+    "text": "Dr. Kim clears you after three weeks out. Your legs feel weak but your mind is razor sharp. \"Go slow,\" she says.",
+    "left": { "label": "Ease back carefully", "effects": { "skill": 8, "morale": 10, "money": -3 }, "flag": null, "next_card_id": null },
+    "right": { "label": "Go full throttle", "effects": { "skill": -4, "morale": -8, "fame": 4 }, "flag": null, "next_card_id": null },
+    "conditions": { "min_stage": null, "required_flag": "has_injury", "forbidden_flag": null }
+  },
+  {
+    "id": "local_club_20", "stage": "local_club", "rarity": "normal", "character": "Fan",
+    "text": "Your local fan club organises a meet-and-greet. Fifty people show up — young kids wearing your name on their backs.",
+    "left": { "label": "Spend two hours with them", "effects": { "fame": 10, "morale": 12, "skill": -5 }, "flag": null, "next_card_id": null },
+    "right": { "label": "Keep it to 30 minutes", "effects": { "fame": 5, "morale": 5 }, "flag": null, "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "local_club_21", "stage": "local_club", "rarity": "normal", "character": "Teammate",
+    "text": "The club signs a flashy foreign player for your position. Coach Marcus hasn't told you who starts next week.",
+    "left": { "label": "Compete and thrive", "effects": { "skill": 9, "morale": -5, "fame": 4 }, "flag": null, "next_card_id": null },
+    "right": { "label": "Confront the manager", "effects": { "fame": 5, "morale": -8, "skill": 3 }, "flag": null, "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "local_club_22", "stage": "local_club", "rarity": "normal", "character": "Coach Marcus",
+    "text": "Marcus singles you out in front of the whole squad. \"This one's going to the top. Everyone take notes.\" You feel every eye on you.",
+    "left": { "label": "Carry the expectation", "effects": { "skill": 5, "morale": -6, "fame": 10 }, "flag": null, "next_card_id": null },
+    "right": { "label": "Stay humble, head down", "effects": { "morale": 8, "skill": 7, "fame": -3 }, "flag": null, "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "local_club_23", "stage": "local_club", "rarity": "normal", "character": "Coach Marcus",
+    "text": "Marcus offers 200 extra free-kicks a day after training to make you a set-piece specialist. Teammates think it's overkill.",
+    "left": { "label": "Add it to the routine", "effects": { "skill": 11, "morale": -7 }, "flag": null, "next_card_id": null },
+    "right": { "label": "That's too much load", "effects": { "morale": 5, "skill": 3 }, "flag": null, "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "local_club_24", "stage": "local_club", "rarity": "normal", "character": "Jordan",
+    "text": "A teammate gets caught in a media scandal and the whole club is under a cloud. Journalists are at every training session.",
+    "left": { "label": "Support him publicly", "effects": { "morale": 8, "fame": -5, "money": -3 }, "flag": null, "next_card_id": null },
+    "right": { "label": "Keep your distance", "effects": { "money": 5, "morale": -5, "fame": 3 }, "flag": null, "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "local_club_g01", "stage": "local_club", "rarity": "golden", "character": "Scout Tom",
+    "text": "Scout Tom brings a real academy director to your game. Halfway through the second half the director stands up. You've never had eyes this important on you.",
+    "left": { "label": "Put on a masterclass", "effects": { "skill": -5, "fame": 18, "morale": 12 }, "flag": "academy_watched", "next_card_id": null },
+    "right": { "label": "Don't let it change anything", "effects": { "skill": 12, "morale": 5, "fame": 5 }, "flag": null, "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "local_club_g02", "stage": "local_club", "rarity": "golden", "character": "Club Chairman",
+    "text": "The chairman slides a contract across the table. Your first professional wage — £800 a month. It feels like a fortune and a cage at the same time.",
+    "left": { "label": "Sign immediately", "effects": { "money": 20, "morale": 15, "fame": 5, "skill": -8 }, "flag": "first_pro_contract", "next_card_id": null },
+    "right": { "label": "Negotiate for more", "effects": { "money": 12, "fame": 8, "morale": 3 }, "flag": null, "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "local_club_g03", "stage": "local_club", "rarity": "golden", "character": "Agent",
+    "text": "A League One club wants you on loan for six months. It's a massive jump up. You'd be leaving everything familiar behind.",
+    "left": { "label": "Take the leap", "effects": { "fame": 15, "skill": 12, "money": 10, "morale": -12 }, "flag": "went_on_loan", "next_card_id": null },
+    "right": { "label": "Stay and develop here", "effects": { "skill": 8, "morale": 12, "fame": -8 }, "flag": null, "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "academy_01", "stage": "academy", "rarity": "normal", "character": "Academy Coach",
+    "text": "The academy director says you're raw but talented. \"Can you commit 100%?\"",
+    "left": { "label": "Full commitment", "effects": { "skill": 15, "money": -10, "morale": 5 }, "flag": "full_commit", "next_card_id": null },
+    "right": { "label": "Part-time for now", "effects": { "skill": 5, "money": 5, "fame": -5 }, "flag": null, "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "academy_02", "stage": "academy", "rarity": "normal", "character": "Rival",
+    "text": "Another academy prospect is better than you right now — everyone talks about him, not you.",
+    "left": { "label": "Learn from him", "effects": { "skill": 12, "morale": -5 }, "flag": null, "next_card_id": null },
+    "right": { "label": "Outwork him in secret", "effects": { "skill": 8, "morale": -8, "fame": 5 }, "flag": "dark_horse", "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "academy_03", "stage": "academy", "rarity": "normal", "character": "Agent",
+    "text": "A legit agency wants to represent you — lower cut, but they have real connections.",
+    "left": { "label": "Sign with them", "effects": { "fame": 15, "money": -8, "morale": 5 }, "flag": "legit_agent", "next_card_id": null },
+    "right": { "label": "Go alone for now", "effects": { "money": 5, "fame": -5 }, "flag": null, "next_card_id": null },
+    "conditions": { "min_stage": null, "required_flag": null, "forbidden_flag": "shady_agent" }
+  },
+  {
+    "id": "academy_04", "stage": "academy", "rarity": "normal", "character": "Sports Psychologist",
+    "text": "The club offers sessions with a sports psychologist. Some guys think it's weak.",
+    "left": { "label": "Go for it", "effects": { "morale": 15, "skill": 5 }, "flag": "mentally_strong", "next_card_id": null },
+    "right": { "label": "Handle it yourself", "effects": { "morale": -5, "skill": 3 }, "flag": null, "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "academy_05", "stage": "academy", "rarity": "normal", "character": "National Team Scout",
+    "text": "A national youth team scout is at your next match. You're nervous.",
+    "left": { "label": "Play your natural game", "effects": { "skill": 5, "fame": 20, "morale": 5 }, "flag": "scouted_national", "next_card_id": null },
+    "right": { "label": "Try to impress too hard", "effects": { "fame": -5, "skill": -5, "morale": -10 }, "flag": null, "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "academy_06", "stage": "academy", "rarity": "normal", "character": "Agent Sofia",
+    "text": "Agent Sofia has been watching you for two months without you knowing. She introduces herself: sharp suit, firm handshake. \"I represent three Premier League players. I want to add you.\"",
+    "left": { "label": "Hear her out", "effects": { "fame": 5, "morale": 5, "money": -3 }, "flag": "agent_meeting", "next_card_id": null },
+    "right": { "label": "Do your research first", "effects": { "morale": 4, "skill": 4 }, "flag": null, "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "academy_07", "stage": "academy", "rarity": "normal", "character": "Agent Sofia",
+    "text": "Sofia's terms are fair: 8% cut, elite network access, no exclusivity clause. \"Sign now or I go to the next player.\"",
+    "left": { "label": "Sign with Sofia", "effects": { "fame": 12, "money": -6, "morale": 8 }, "flag": "has_agent", "next_card_id": null },
+    "right": { "label": "Walk away from the deal", "effects": { "morale": -5, "fame": -3 }, "flag": null, "next_card_id": null },
+    "conditions": { "min_stage": null, "required_flag": "agent_meeting", "forbidden_flag": null }
+  },
+  {
+    "id": "academy_08", "stage": "academy", "rarity": "normal", "character": "Jordan",
+    "text": "Jordan publishes: \"The Street Kid Taking Academy Football By Storm.\" It's glowing, but reveals your home neighbourhood in detail.",
+    "left": { "label": "Embrace the story", "effects": { "fame": 15, "morale": 5, "skill": -5 }, "flag": "media_attention", "next_card_id": null },
+    "right": { "label": "Ask them to pull the article", "effects": { "fame": -5, "morale": 8, "skill": 5 }, "flag": null, "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "academy_09", "stage": "academy", "rarity": "normal", "character": "Academy Coach",
+    "text": "Rankings put you 4th in your position. Three guys are above you. Coach says only one makes the first-team squad.",
+    "left": { "label": "Train twice as hard", "effects": { "skill": 12, "morale": -8 }, "flag": "injury_risk", "next_card_id": null },
+    "right": { "label": "Play smarter, not harder", "effects": { "skill": 7, "morale": 4, "fame": 3 }, "flag": null, "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "academy_10", "stage": "academy", "rarity": "normal", "character": "Rival Diaz",
+    "text": "Diaz signed for a rival academy and scored a hat-trick last week. The press mentioned him. Not you.",
+    "left": { "label": "Use it as motivation", "effects": { "skill": 9, "morale": -5, "fame": 3 }, "flag": null, "next_card_id": null },
+    "right": { "label": "You've taken different paths. Let it go.", "effects": { "morale": 10, "skill": 4, "fame": -3 }, "flag": null, "next_card_id": null },
+    "conditions": { "min_stage": null, "required_flag": "rival_signed", "forbidden_flag": null }
+  },
+  {
+    "id": "academy_11", "stage": "academy", "rarity": "normal", "character": "Dr. Kim",
+    "text": "Dr. Kim brings in a nutritionist. You're asked to cut sugar, junk food, and late nights. Teammates think it's overkill.",
+    "left": { "label": "Commit to the diet", "effects": { "skill": 8, "morale": -6, "money": -5 }, "flag": null, "next_card_id": null },
+    "right": { "label": "Eat whatever you want", "effects": { "morale": 6, "skill": -3, "money": 3 }, "flag": null, "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "academy_12", "stage": "academy", "rarity": "normal", "character": "Academy Coach",
+    "text": "The academy travels to play youth sides in Germany. Different football culture, different mentality. You learn things they can't teach in a classroom.",
+    "left": { "label": "Absorb everything", "effects": { "skill": 10, "morale": 8, "money": -5 }, "flag": null, "next_card_id": null },
+    "right": { "label": "Treat it as a holiday", "effects": { "morale": 10, "skill": -3, "money": -5 }, "flag": null, "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "academy_13", "stage": "academy", "rarity": "normal", "character": "Sports Psychologist",
+    "text": "You haven't slept well in two weeks. The pressure is relentless. The psychologist says burnout is a real medical issue, not weakness.",
+    "left": { "label": "Take a mental health day", "effects": { "morale": 15, "skill": -4 }, "flag": "mentally_strong", "next_card_id": null },
+    "right": { "label": "Push through mentally", "effects": { "skill": 5, "morale": -12 }, "flag": null, "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "academy_14", "stage": "academy", "rarity": "normal", "character": "Mom",
+    "text": "Your mom hasn't seen you in six weeks. She wants you home for a weekend. Coach doesn't give weekends easily.",
+    "left": { "label": "Go home anyway", "effects": { "morale": 14, "skill": -6, "money": -3 }, "flag": null, "next_card_id": null },
+    "right": { "label": "Explain it's not possible", "effects": { "morale": -6, "skill": 7, "money": 5 }, "flag": null, "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "academy_15", "stage": "academy", "rarity": "normal", "character": "Academy Coach",
+    "text": "The academy director runs a 3-hour film session breaking down your movement. Boring, detailed, and brutal. But it reveals serious gaps in your game.",
+    "left": { "label": "Apply every note", "effects": { "skill": 12, "morale": -5 }, "flag": null, "next_card_id": null },
+    "right": { "label": "You know your game", "effects": { "morale": 5, "skill": 3 }, "flag": null, "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "academy_16", "stage": "academy", "rarity": "normal", "character": "Miguel",
+    "text": "Miguel calls. He gave up football. He's not doing well and sounds lost. He needs his friend back.",
+    "left": { "label": "Make time for him", "effects": { "morale": 12, "skill": -6, "fame": -3 }, "flag": null, "next_card_id": null },
+    "right": { "label": "Stay locked in your career", "effects": { "skill": 8, "morale": -10 }, "flag": null, "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "academy_17", "stage": "academy", "rarity": "normal", "character": "Jordan",
+    "text": "Jordan asks for a follow-up interview about your first year at the academy. Raw honesty might go viral. Polished answers won't.",
+    "left": { "label": "Be brutally honest", "effects": { "fame": 12, "morale": 5, "skill": -3 }, "flag": null, "next_card_id": null },
+    "right": { "label": "Keep it professional", "effects": { "fame": 5, "morale": 4, "skill": 3 }, "flag": null, "next_card_id": null },
+    "conditions": { "min_stage": null, "required_flag": "media_attention", "forbidden_flag": null }
+  },
+  {
+    "id": "academy_g01", "stage": "academy", "rarity": "golden", "character": "Coach Marcus",
+    "text": "Marcus calls you into his office at 7 PM. The first team has an injury. You're training with the seniors tomorrow morning. There's no hiding now.",
+    "left": { "label": "Prepare mentally all night", "effects": { "skill": 12, "fame": 15, "morale": 5 }, "flag": "first_team_training", "next_card_id": null },
+    "right": { "label": "Stay loose and natural", "effects": { "skill": 5, "fame": 10, "morale": 15 }, "flag": null, "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "academy_g02", "stage": "academy", "rarity": "golden", "character": "National Team Scout",
+    "text": "The call comes: starting XI for the U-19 national team next Friday. Broadcast live. Your whole family is flying in to watch.",
+    "left": { "label": "Play with everything you have", "effects": { "fame": 20, "morale": 15, "skill": 5, "money": -10 }, "flag": "youth_international", "next_card_id": null },
+    "right": { "label": "Ask to come off the bench", "effects": { "skill": 8, "morale": 10, "fame": 8 }, "flag": null, "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "academy_g03", "stage": "academy", "rarity": "golden", "character": "Agent Sofia",
+    "text": "Sofia calls with news. She has secured you a secret trial at a top-flight club. One session, no second chances. \"Everything you have worked for leads to this moment.\"",
+    "left": { "label": "Give it your absolute best", "effects": { "skill": 15, "fame": 18, "morale": -12, "money": 10 }, "flag": "top_trial", "next_card_id": null },
+    "right": { "label": "Turn it down, not ready", "effects": { "morale": 8, "skill": 5, "fame": -15 }, "flag": null, "next_card_id": null },
+    "conditions": { "min_stage": null, "required_flag": "has_agent", "forbidden_flag": null }
+  },
+  {
+    "id": "pro_01", "stage": "pro_club", "rarity": "normal", "character": "Club Manager",
+    "text": "The manager wants you on the bench for the derby. You feel ready to start.",
+    "left": { "label": "Trust his decision", "effects": { "morale": -5, "skill": 5, "money": 10 }, "flag": null, "next_card_id": null },
+    "right": { "label": "Request a meeting", "effects": { "fame": 5, "morale": 8, "money": -5 }, "flag": "speaks_up", "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "pro_02", "stage": "pro_club", "rarity": "normal", "character": "Media",
+    "text": "A tabloid runs a story claiming you partied before last week's loss. It's completely false.",
+    "left": { "label": "Stay silent", "effects": { "fame": -10, "morale": -5 }, "flag": null, "next_card_id": null },
+    "right": { "label": "Speak out publicly", "effects": { "fame": 10, "morale": 5, "money": -5 }, "flag": "media_battle", "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "pro_03", "stage": "pro_club", "rarity": "normal", "character": "Big Club Scout",
+    "text": "A top-flight club has submitted a bid. Your current club wants to sell. It's your dream.",
+    "left": { "label": "Push for the move", "effects": { "fame": 20, "money": 25, "morale": 5, "skill": -5 }, "flag": "moving_up", "next_card_id": null },
+    "right": { "label": "Stay loyal another season", "effects": { "morale": 12, "fame": -5, "skill": 10 }, "flag": "loyal_pro", "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "pro_04", "stage": "pro_club", "rarity": "normal", "character": "Teammate",
+    "text": "A senior player bullies younger squad members. You can call him out or stay quiet.",
+    "left": { "label": "Call him out", "effects": { "morale": 12, "fame": 8, "money": -5 }, "flag": "team_leader", "next_card_id": null },
+    "right": { "label": "Keep your head down", "effects": { "morale": -8, "money": 5 }, "flag": null, "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "pro_05", "stage": "pro_club", "rarity": "normal", "character": "Commercial Director",
+    "text": "A global brand wants you for a major campaign. The contract is huge but time-consuming.",
+    "left": { "label": "Sign the deal", "effects": { "money": 30, "fame": 15, "skill": -8, "morale": -5 }, "flag": "brand_deal", "next_card_id": null },
+    "right": { "label": "Football first", "effects": { "skill": 12, "fame": -3 }, "flag": null, "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "pro_club_06", "stage": "pro_club", "rarity": "normal", "character": "Marco",
+    "text": "Marco, the experienced captain, takes you under his wing. \"Coffee after training tomorrow? I was you eight years ago.\"",
+    "left": { "label": "Accept his mentorship", "effects": { "morale": 10, "skill": 8, "fame": 3 }, "flag": "marco_bond", "next_card_id": null },
+    "right": { "label": "Make your own way", "effects": { "skill": 4, "morale": -3, "fame": 2 }, "flag": null, "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "pro_club_07", "stage": "pro_club", "rarity": "normal", "character": "Big Brand Rep",
+    "text": "A global sportswear giant wants your face on a UK campaign. Six-month commitment. Your agent says the numbers are good.",
+    "left": { "label": "Take the campaign", "effects": { "money": 20, "fame": 15, "skill": -8, "morale": -5 }, "flag": "endorsement_offer", "next_card_id": null },
+    "right": { "label": "Football only right now", "effects": { "skill": 8, "fame": -3 }, "flag": null, "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "pro_club_08", "stage": "pro_club", "rarity": "normal", "character": "Media",
+    "text": "You say the wrong thing at a press conference. It's clipped out of context and trending within the hour.",
+    "left": { "label": "Apologise publicly", "effects": { "fame": -5, "morale": -8, "money": -3 }, "flag": null, "next_card_id": null },
+    "right": { "label": "Double down and clarify", "effects": { "fame": 10, "morale": 5, "money": -5 }, "flag": "media_battle", "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "pro_club_09", "stage": "pro_club", "rarity": "normal", "character": "Dr. Kim",
+    "text": "You feel a twinge in your calf the morning of a huge match. Dr. Kim says it's 50-50.",
+    "left": { "label": "Play through it", "effects": { "fame": 8, "skill": -8, "morale": -5 }, "flag": "injury_risk", "next_card_id": null },
+    "right": { "label": "Sit this one out", "effects": { "morale": 8, "skill": 5, "fame": -10 }, "flag": null, "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "pro_club_10", "stage": "pro_club", "rarity": "normal", "character": "Marco",
+    "text": "Marco tells you privately the manager is considering selling you. \"Stay professional. How you handle the next three weeks decides everything.\"",
+    "left": { "label": "Be a model professional", "effects": { "skill": 8, "morale": 5, "fame": 5 }, "flag": null, "next_card_id": null },
+    "right": { "label": "Request a transfer yourself", "effects": { "fame": 8, "morale": -8, "money": 5 }, "flag": null, "next_card_id": null },
+    "conditions": { "min_stage": null, "required_flag": "marco_bond", "forbidden_flag": null }
+  },
+  {
+    "id": "pro_club_11", "stage": "pro_club", "rarity": "normal", "character": "Dr. Kim",
+    "text": "Your first match back after four weeks out. The crowd cheers when you warm up. Dr. Kim cleared you but you're not 100% and you know it.",
+    "left": { "label": "Play with heart, prove it", "effects": { "fame": 12, "morale": 12, "skill": -5 }, "flag": null, "next_card_id": null },
+    "right": { "label": "Ease in carefully", "effects": { "skill": 8, "morale": 8, "fame": 3 }, "flag": null, "next_card_id": null },
+    "conditions": { "min_stage": null, "required_flag": "has_injury", "forbidden_flag": null }
+  },
+  {
+    "id": "pro_club_12", "stage": "pro_club", "rarity": "normal", "character": "Jordan",
+    "text": "Jordan's feature makes the front page of a national sports magazine. A photo of you at midnight in the gym. Headline: \"The Obsession.\"",
+    "left": { "label": "Lean into the narrative", "effects": { "fame": 15, "morale": -5, "skill": 3 }, "flag": null, "next_card_id": null },
+    "right": { "label": "Push back on the image", "effects": { "morale": 8, "fame": -5, "skill": 5 }, "flag": null, "next_card_id": null },
+    "conditions": { "min_stage": null, "required_flag": "media_attention", "forbidden_flag": null }
+  },
+  {
+    "id": "pro_club_13", "stage": "pro_club", "rarity": "normal", "character": "Teammate",
+    "text": "A senior player spreads rumours that you got your place through politics, not merit. The dressing room is listening.",
+    "left": { "label": "Confront him directly", "effects": { "morale": 8, "fame": 5, "skill": -3 }, "flag": "team_leader", "next_card_id": null },
+    "right": { "label": "Let performances speak", "effects": { "skill": 10, "morale": -5, "fame": -3 }, "flag": null, "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "pro_club_14", "stage": "pro_club", "rarity": "normal", "character": "Agent Sofia",
+    "text": "Sofia calls. Your club wants to extend your deal before the window closes. She says she can get you 40% more — but it takes three weeks of negotiation.",
+    "left": { "label": "Let Sofia handle it", "effects": { "money": 18, "fame": 5, "morale": -3, "skill": -3 }, "flag": null, "next_card_id": null },
+    "right": { "label": "Sign quickly, end the uncertainty", "effects": { "money": 10, "morale": 8, "fame": 2 }, "flag": null, "next_card_id": null },
+    "conditions": { "min_stage": null, "required_flag": "has_agent", "forbidden_flag": null }
+  },
+  {
+    "id": "pro_club_15", "stage": "pro_club", "rarity": "normal", "character": "Rival Diaz",
+    "text": "Diaz signed for a rival club in your division. In his first interview he says you've always been overrated. It's everywhere.",
+    "left": { "label": "Use his words as fuel", "effects": { "skill": 8, "morale": 5, "fame": 10 }, "flag": null, "next_card_id": null },
+    "right": { "label": "Rise above the narrative", "effects": { "morale": 10, "skill": 5, "fame": -3 }, "flag": null, "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "pro_club_16", "stage": "pro_club", "rarity": "normal", "character": "Club Manager",
+    "text": "The club sacks the manager mid-season. The caretaker plays a system that doesn't suit your strengths at all.",
+    "left": { "label": "Adapt your game fast", "effects": { "skill": 10, "morale": -8 }, "flag": null, "next_card_id": null },
+    "right": { "label": "Make your style non-negotiable", "effects": { "fame": 5, "morale": 5, "skill": -5 }, "flag": null, "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "pro_club_17", "stage": "pro_club", "rarity": "normal", "character": "Big Brand Rep",
+    "text": "The brand you work with gets caught in a public controversy. Fans are calling on all athletes to publicly drop them.",
+    "left": { "label": "Drop them publicly", "effects": { "morale": 10, "fame": 5, "money": -20 }, "flag": null, "next_card_id": null },
+    "right": { "label": "Honour the contract quietly", "effects": { "money": 10, "fame": -12, "morale": -8 }, "flag": null, "next_card_id": null },
+    "conditions": { "min_stage": null, "required_flag": "endorsement_offer", "forbidden_flag": null }
+  },
+  {
+    "id": "pro_club_g01", "stage": "pro_club", "rarity": "golden", "character": "Club Manager",
+    "text": "Your dream club has submitted a £12 million bid. The manager reads it to you personally. Your hands are shaking. This is the moment you imagined as a kid.",
+    "left": { "label": "Push for the transfer", "effects": { "fame": 18, "money": 20, "morale": 8, "skill": -10 }, "flag": "dream_transfer", "next_card_id": null },
+    "right": { "label": "One more season here first", "effects": { "skill": 15, "morale": 12, "fame": -10 }, "flag": null, "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "pro_club_g02", "stage": "pro_club", "rarity": "golden", "character": "National Team Scout",
+    "text": "The senior national manager calls your name in a press conference. Millions of people hear it. Your mom sees it on the evening news and calls you crying.",
+    "left": { "label": "Embrace the attention fully", "effects": { "fame": 20, "morale": 15, "money": 5, "skill": -8 }, "flag": "senior_international", "next_card_id": null },
+    "right": { "label": "Stay quiet, let football speak", "effects": { "skill": 12, "morale": 10, "fame": 8 }, "flag": null, "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "pro_club_g03", "stage": "pro_club", "rarity": "golden", "character": "Big Brand Rep",
+    "text": "The brand comes back with a global offer: five-year deal, your own signature boot, life-changing money. Your agent says it's once in a generation.",
+    "left": { "label": "Sign the mega deal", "effects": { "money": 30, "fame": 18, "skill": -12, "morale": -8 }, "flag": "signed_brand", "next_card_id": null },
+    "right": { "label": "Too much distraction", "effects": { "skill": 15, "morale": 8, "fame": -5 }, "flag": null, "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "stardom_01", "stage": "stardom", "rarity": "normal", "character": "Captain",
+    "text": "The national team captain is retiring. The press is already calling you the natural successor.",
+    "left": { "label": "Step up as leader", "effects": { "fame": 20, "morale": 8, "skill": 5 }, "flag": "national_captain", "next_card_id": null },
+    "right": { "label": "Let it come naturally", "effects": { "skill": 10, "fame": -5, "morale": 5 }, "flag": null, "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "stardom_02", "stage": "stardom", "rarity": "normal", "character": "Legend",
+    "text": "A football legend asks you to join his foundation to develop young talent in poor communities.",
+    "left": { "label": "Join the cause", "effects": { "fame": 15, "morale": 20, "money": -15 }, "flag": "gives_back", "next_card_id": null },
+    "right": { "label": "Focus on your peak years", "effects": { "skill": 10, "fame": -5, "money": 10 }, "flag": null, "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "stardom_03", "stage": "stardom", "rarity": "normal", "character": "Jordan",
+    "text": "You're nominated for Player of the Year. The ceremony is the night before a key match.",
+    "left": { "label": "Attend the ceremony", "effects": { "fame": 25, "morale": 10, "skill": -8 }, "flag": "poty_nominee", "next_card_id": null },
+    "right": { "label": "Skip it, focus on the match", "effects": { "skill": 15, "morale": 5, "fame": -5 }, "flag": null, "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "stardom_04", "stage": "stardom", "rarity": "normal", "character": "Marco",
+    "text": "Marco announces his retirement. In his farewell speech he names you: \"This one will carry the game forward.\" The world heard it.",
+    "left": { "label": "Honour his legacy publicly", "effects": { "fame": 12, "morale": 15, "skill": 3 }, "flag": null, "next_card_id": null },
+    "right": { "label": "Let football do the talking", "effects": { "skill": 10, "morale": 8, "fame": 5 }, "flag": null, "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "stardom_05", "stage": "stardom", "rarity": "normal", "character": "Rival Diaz",
+    "text": "Diaz is in a rival nation's World Cup squad playing your position. The media compares you relentlessly.",
+    "left": { "label": "Engage with the rivalry", "effects": { "fame": 15, "morale": -5, "skill": 5 }, "flag": null, "next_card_id": null },
+    "right": { "label": "Focus on your tournament", "effects": { "skill": 12, "morale": 8, "fame": -5 }, "flag": null, "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "stardom_06", "stage": "stardom", "rarity": "normal", "character": "Jordan",
+    "text": "Jordan has written an exposé about your club's inner workings. He sends you a preview and asks for comment. It will run either way.",
+    "left": { "label": "Go on record supporting it", "effects": { "fame": 8, "morale": 10, "money": -10 }, "flag": null, "next_card_id": null },
+    "right": { "label": "No comment — protect yourself", "effects": { "fame": -5, "morale": -3, "money": 10 }, "flag": null, "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "stardom_07", "stage": "stardom", "rarity": "normal", "character": "Academy Coach",
+    "text": "A 17-year-old academy prospect knocks on your door. He reminds you of yourself at that age. He's struggling under the pressure.",
+    "left": { "label": "Invest real time in him", "effects": { "morale": 14, "fame": 8, "skill": -4 }, "flag": null, "next_card_id": null },
+    "right": { "label": "Focus on your own peak", "effects": { "skill": 8, "morale": -6, "fame": -3 }, "flag": null, "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "stardom_08", "stage": "stardom", "rarity": "normal", "character": "Club Manager",
+    "text": "Your club's academy asks you to help coach on your days off. It means giving back, but splitting your focus at the top of your career.",
+    "left": { "label": "Commit to coaching too", "effects": { "morale": 15, "fame": 8, "skill": -5, "money": -3 }, "flag": null, "next_card_id": null },
+    "right": { "label": "Not yet, football comes first", "effects": { "skill": 10, "morale": 3 }, "flag": null, "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "stardom_09", "stage": "stardom", "rarity": "normal", "character": "Jordan",
+    "text": "A streaming platform wants to make a documentary about your life. Full access, no veto on the final cut.",
+    "left": { "label": "Full access, no limits", "effects": { "fame": 18, "morale": -8, "skill": -5, "money": 10 }, "flag": null, "next_card_id": null },
+    "right": { "label": "Controlled narrative only", "effects": { "fame": 8, "morale": 5, "money": 5 }, "flag": null, "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "stardom_10", "stage": "stardom", "rarity": "normal", "character": "Miguel",
+    "text": "Miguel visits you at your home for the first time. He sees your life now. There's distance between you that the years have quietly built.",
+    "left": { "label": "Help him find a direction", "effects": { "morale": 15, "money": -10, "fame": -3 }, "flag": null, "next_card_id": null },
+    "right": { "label": "Enjoy the visit, keep it light", "effects": { "morale": 8, "fame": 3 }, "flag": null, "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "stardom_11", "stage": "stardom", "rarity": "normal", "character": "Big Brand Rep",
+    "text": "The brand wants to use an AI-generated version of your likeness for a campaign without additional pay. It's buried in the small print of your contract.",
+    "left": { "label": "Fight it publicly", "effects": { "fame": 8, "money": -15, "morale": -5 }, "flag": null, "next_card_id": null },
+    "right": { "label": "Let it slide", "effects": { "money": 12, "fame": -8, "morale": -8 }, "flag": null, "next_card_id": null },
+    "conditions": { "min_stage": null, "required_flag": "signed_brand", "forbidden_flag": null }
+  },
+  {
+    "id": "stardom_12", "stage": "stardom", "rarity": "normal", "character": "Jordan",
+    "text": "A journalist asks you live on air: \"How many years do you have left?\" You're at your peak but the question stings.",
+    "left": { "label": "Commit to five more years", "effects": { "fame": 10, "morale": -5, "skill": 5 }, "flag": null, "next_card_id": null },
+    "right": { "label": "Take it one season at a time", "effects": { "morale": 12, "skill": 8, "fame": -3 }, "flag": null, "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "stardom_g01", "stage": "stardom", "rarity": "golden", "character": "National Team Scout",
+    "text": "Your nation is in the World Cup Final. Penalty shootout. 120 minutes played. You step forward. Two billion people are watching. The goalkeeper bounces on his line.",
+    "left": { "label": "Step up and take it", "effects": { "fame": 20, "morale": 15, "skill": 10 }, "flag": "world_cup_hero", "next_card_id": null },
+    "right": { "label": "Hand it to someone else", "effects": { "fame": -10, "morale": -12, "skill": 5 }, "flag": null, "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "stardom_g02", "stage": "stardom", "rarity": "golden", "character": "Jordan",
+    "text": "You're shortlisted for the Ballon d'Or. The whole world is debating it. The ceremony is in Paris. Three players are ahead of you in the polls.",
+    "left": { "label": "Campaign and engage fully", "effects": { "fame": 20, "morale": 5, "money": 15, "skill": -10 }, "flag": "ballon_nominee", "next_card_id": null },
+    "right": { "label": "Let the football decide it", "effects": { "skill": 12, "morale": 12, "fame": 8 }, "flag": null, "next_card_id": null },
+    "conditions": null
+  },
+  {
+    "id": "stardom_g03", "stage": "stardom", "rarity": "golden", "character": "Legend",
+    "text": "The FIFA president invites you to co-chair the Global Football Development Fund. A massive honour — but it signals the beginning of the end of your playing days.",
+    "left": { "label": "Accept the role", "effects": { "fame": 18, "morale": 20, "money": 10, "skill": -15 }, "flag": "legacy_role", "next_card_id": null },
+    "right": { "label": "Decline and keep playing", "effects": { "skill": 15, "morale": 8, "fame": -8 }, "flag": null, "next_card_id": null },
+    "conditions": null
+  }
+]
