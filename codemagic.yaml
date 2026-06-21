@@ -1,6 +1,6 @@
 workflows:
-  ios-footballnest:
-    name: Football Nest iOS
+  ios-footballswipe:
+    name: Football Swipe iOS
     max_build_duration: 60
     instance_type: mac_mini_m2
 
@@ -8,13 +8,13 @@ workflows:
       # Имя интеграции из Codemagic Team Settings -> Integrations -> App Store Connect.
       # Должно совпадать символ в символ с именем ключа в Codemagic UI.
       # КРИТИЧНО: API-ключ интеграции должен принадлежать аккаунту, которому
-      # принадлежит ЭТО приложение (com.frankshannau.footballnest,
-      # Apple ID 6782136739). Ключ этого аккаунта: keyId KBL4KJNJDA,
-      # IssuerID 88798e96-356b-46fa-86c8-9d5d7ce62161.
+      # принадлежит ЭТО приложение (com.panayiotishadjiyiannis.footballswipe,
+      # Apple ID 6782353227). Ключ этого аккаунта: keyId VT7A4P8PW3,
+      # IssuerID 38b9775a-dc44-412d-a7e7-3835aa076af2.
       # Если указать ключ от ЧУЖОГО аккаунта — сборка пройдёт, но билд уйдёт
       # не туда и в нужном App Store Connect не появится.
       # >>> ВПИШИ ИМЯ СВОЕЙ ИНТЕГРАЦИИ <<<
-      app_store_connect: FootballNestASC
+      app_store_connect: FootballSwipeASC
 
     environment:
       groups:
@@ -27,18 +27,18 @@ workflows:
         # Adapty) задаются в коде приложения.
       vars:
         # Bundle ID из project.pbxproj.
-        BUNDLE_ID: "com.frankshannau.footballnest"
+        BUNDLE_ID: "com.panayiotishadjiyiannis.footballswipe"
         # .xcodeproj лежит НЕ в корне репозитория, а во вложенной папке
-        # "NewFootballApp/". Поэтому в шагах сборки сначала переходим в неё
+        # "football/". Поэтому в шагах сборки сначала переходим в неё
         # (cd "$CM_BUILD_DIR/$APP_PROJECT_DIR").
-        APP_PROJECT_DIR: "NewFootballApp"
-        # Имя проекта без пробелов.
-        XCODE_PROJECT: "NewFootballApp.xcodeproj"
+        APP_PROJECT_DIR: "football"
+        # Имя проекта.
+        XCODE_PROJECT: "football.xcodeproj"
         # Shared-схема лежит в репозитории:
-        # NewFootballApp/NewFootballApp.xcodeproj/xcshareddata/xcschemes/NewFootballApp.xcscheme
-        XCODE_SCHEME: "NewFootballApp"
+        # football/football.xcodeproj/xcshareddata/xcschemes/football.xcscheme
+        XCODE_SCHEME: "football"
         # Numeric Apple ID приложения (App Store Connect -> App Information -> Apple ID).
-        APP_STORE_APPLE_ID: 6782136739
+        APP_STORE_APPLE_ID: 6782353227
         # Marketing-версия (CFBundleShortVersionString). Поднимай вручную перед релизами.
         MARKETING_VERSION: "1.0"
       xcode: latest
@@ -58,11 +58,11 @@ workflows:
           # Флаг --create нужен только для самого первого запуска (когда
           # сертификата под этот ключ ещё нет); дальше он просто скачивает
           # существующий.
-          echo "$CERTIFICATE_PRIVATE_KEY" | base64 --decode > /tmp/footballnest_certificate_key.pem
-          chmod 600 /tmp/footballnest_certificate_key.pem
+          echo "$CERTIFICATE_PRIVATE_KEY" | base64 --decode > /tmp/footballswipe_certificate_key.pem
+          chmod 600 /tmp/footballswipe_certificate_key.pem
           app-store-connect fetch-signing-files "$BUNDLE_ID" \
             --type IOS_APP_STORE \
-            --certificate-key=@file:/tmp/footballnest_certificate_key.pem \
+            --certificate-key=@file:/tmp/footballswipe_certificate_key.pem \
             --create
 
       - name: Add certificates to keychain
@@ -87,7 +87,7 @@ workflows:
       - name: Build ipa for distribution
         script: |
           # .xcodeproj во вложенной папке — собираем из неё, поэтому ipa окажется
-          # в NewFootballApp/build/ios/ipa (учтено в artifacts ниже).
+          # в football/build/ios/ipa (учтено в artifacts ниже).
           cd "$CM_BUILD_DIR/$APP_PROJECT_DIR"
           # Версии передаём как build-настройки xcodebuild:
           # GENERATE_INFOPLIST_FILE=YES (включён в проекте) берёт CFBundleVersion
@@ -99,8 +99,8 @@ workflows:
 
     artifacts:
       # Пути артефактов Codemagic ищет ОТ КОРНЯ клона, а сборка идёт из вложенной
-      # папки APP_PROJECT_DIR ("NewFootballApp"), куда xcode-project кладёт ipa.
-      - NewFootballApp/build/ios/ipa/*.ipa
+      # папки APP_PROJECT_DIR ("football"), куда xcode-project кладёт ipa.
+      - football/build/ios/ipa/*.ipa
       - /tmp/xcodebuild_logs/*.log
       - $HOME/Library/Developer/Xcode/DerivedData/**/Build/**/*.app
       - $HOME/Library/Developer/Xcode/DerivedData/**/Build/**/*.dSYM
