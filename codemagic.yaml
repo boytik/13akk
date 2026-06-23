@@ -40,7 +40,7 @@ workflows:
         # Numeric Apple ID приложения (App Store Connect -> App Information -> Apple ID).
         APP_STORE_APPLE_ID: 6782353227
         # Marketing-версия (CFBundleShortVersionString). Поднимай вручную перед релизами.
-        MARKETING_VERSION: "1.0"
+        MARKETING_VERSION: "1.0.1"
       xcode: latest
 
     scripts:
